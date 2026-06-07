@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tropane & Imidazole Alkaloids ✦ Orange Edition ✦ 30 MCQs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffefd5 0%, #ffe0b5 35%, #ffd9a5 100%);
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        /* floating warm oranges */
+        body::before {
+            content: "🍊";
+            font-size: 230px;
+            color: rgba(255, 160, 80, 0.18);
+            position: fixed;
+            bottom: -50px;
+            left: -50px;
+            pointer-events: none;
+            transform: rotate(-8deg);
+        }
+        body::after {
+            content: "✨";
+            font-size: 280px;
+            color: rgba(255, 140, 60, 0.18);
+            position: fixed;
+            top: -60px;
+            right: -40px;
+            pointer-events: none;
+            transform: rotate(12deg);
+        }
+
+        .quiz-wrapper {
+            max-width: 1020px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* orange glass header */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 235, 205, 0.65);
+            border-radius: 60px;
+            padding: 1.3rem 1rem;
+            box-shadow: 0 12px 32px rgba(255, 120, 40, 0.25);
+            border: 1px solid rgba(255, 245, 220, 0.8);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(125deg, #c45c1a, #e87c2e, #f5a55a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+        .hero p {
+            color: #b45a28;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        /* glass card warm orange */
+        .quiz-card {
+            background: rgba(255, 245, 225, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(200, 100, 30, 0.2);
+            border: 1px solid rgba(255, 235, 200, 0.9);
+        }
+
+        .question-item {
+            background: rgba(255, 250, 235, 0.75);
+            backdrop-filter: blur(5px);
+            border-radius: 36px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.6rem;
+            border: 1px solid #ffdebc;
+            transition: 0.2s;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #8b3e0e;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .q-num {
+            background: #e07c3c;
+            color: white;
+            border-radius: 50px;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px #ffc28c;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 245, 230, 0.9);
+            padding: 8px 18px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .option:hover {
+            background: #ffe1be;
+            border-color: #f5bc84;
+            transform: scale(0.99);
+        }
+        input[type="radio"] {
+            accent-color: #e07c3c;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .option label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #78461f;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .check-btn {
+            background: linear-gradient(95deg, #e67e2e, #c5621c);
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            font-size: 0.85rem;
+            letter-spacing: 0.4px;
+        }
+        .check-btn:hover {
+            background: #b4561a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(200, 90, 20, 0.35);
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(255, 245, 230, 0.9);
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+        .feedback.correct {
+            color: #2a6b42;
+            border-left: 5px solid #f3bc6e;
+            background: #f0f4e8;
+        }
+        .feedback.wrong {
+            color: #ac4c2e;
+            border-left: 5px solid #f7ae7a;
+            background: #fff0e6;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 1px dashed #fad49e;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 0.8rem;
+        }
+        .big-check {
+            background: #e07b30;
+            padding: 12px 36px;
+            font-size: 1rem;
+            border-radius: 60px;
+            margin: 8px;
+            box-shadow: 0 8px 18px #f0bc86;
+        }
+        .score-badge {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: rgba(255, 235, 205, 0.9);
+            display: inline-block;
+            width: auto;
+            margin: 15px auto 0;
+            padding: 9px 30px;
+            border-radius: 100px;
+            backdrop-filter: blur(8px);
+            color: #b3541c;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #c26e36;
+            margin-top: 2rem;
+        }
+        @media (max-width: 680px) {
+            body { padding: 1rem; }
+            .quiz-card { padding: 1rem; }
+            .question-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-wrapper">
+    <div class="hero">
+        <h1>🍊 TROPANE & IMIDAZOLE ORANGE 🍊</h1>
+        <p>Lecture 4 · Solanaceous alkaloids · Coca alkaloids · Pilocarpine · Atropine · Hyoscine</p>
+        <p>✦ 30 twisted MCQs ✦ click CHECK for each ✦</p>
+    </div>
+
+    <div class="quiz-card" id="quizContainer"></div>
+
+    <div class="submit-area">
+        <button class="check-btn big-check" id="globalScoreBtn">🍊 REVEAL MY SCORE 🍊</button>
+        <div id="scoreDisplay" class="score-badge"></div>
+    </div>
+    <footer>🧡 based on Lec4: Tropane (belladonna, hyoscyamus, stramonium, coca) + Imidazole (pilocarpine) 🧡</footer>
+</div>
+
+<script>
+    // 30 challenging questions strictly from Lec4 (Tropane alkaloids, solanaceous, coca, pilocarpine, etc)
+    const questions = [
+        { text: "Which tropane alkaloid is a racemic mixture of levo- and dextro- hyoscyamine formed during extraction?", options: ["Hyoscine", "Atropine", "Scopolamine", "Homatropine"], correct: 1 },
+        { text: "Atropine is an ester of tropine and:", options: ["Mandelic acid", "Tropic acid (racemic)", "Acetic acid", "Benzoic acid"], correct: 1 },
+        { text: "The natural levorotatory form hyoscyamine differs from atropine in:", options: ["Optical activity", "Ester group", "Tropane ring substitution", "Quaternary nitrogen"], correct: 0 },
+        { text: "Hyoscine (scopolamine) differs from atropine by having:", options: ["Epoxy bridge between C6 and C7 (scopine)", "Methoxy group", "Double bond", "Phenolic OH"], correct: 0 },
+        { text: "Which statement about atropine is TRUE?", options: ["It is a CNS stimulant (restlessness)", "It causes miosis", "It increases gastric acid secretion", "It is a cholinesterase activator"], correct: 0 },
+        { text: "Atropine is used as an antidote in poisoning by:", options: ["Physostigmine (cholinesterase inhibitors)", "Morphine", "Aspirin", "Paracetamol"], correct: 0 },
+        { text: "Scopolamine (hyoscine) is a CNS:", options: ["Stimulant", "Depressant (sedative, amnesia)", "Hallucinogen only", "No CNS effect"], correct: 1 },
+        { text: "Scopolamine is used prophylactically against:", options: ["Motion sickness", "Malaria", "Asthma", "Glaucoma"], correct: 0 },
+        { text: "Which tropane alkaloid causes mydriasis and cycloplegia with shorter duration (24h) compared to atropine?", options: ["Homatropine", "Hyoscine", "Apoatropine", "Cocaine"], correct: 0 },
+        { text: "Homatropine is an ester of tropine and:", options: ["Tropic acid", "Mandelic acid", "Acetic acid", "Benzoic acid"], correct: 1 },
+        { text: "Gerrard's test with HgCl2 gives white precipitate for which tropane alkaloid?", options: ["Atropine", "Hyoscyamine", "Hyoscine (scopolamine)", "Homatropine"], correct: 2 },
+        { text: "Vitali-Morin test (violet colour) is characteristic for:", options: ["Tropane alkaloids", "Purines", "Indoles", "Isoquinolines"], correct: 0 },
+        { text: "All tropine alkaloids are contraindicated in:", options: ["Glaucoma (increase IOP)", "Hypertension", "Diabetes", "Asthma"], correct: 0 },
+        { text: "Apoatropine is the anhydride of atropine and has:", options: ["Antispasmodic effect", "Stronger mydriasis", "Quarternary structure", "No activity"], correct: 0 },
+        { text: "Cocaine is obtained from leaves of:", options: ["Erythroxylum coca", "Atropa belladonna", "Pilocarpus jaborandi", "Nicotiana tabacum"], correct: 0 },
+        { text: "Cocaine's local anaesthetic action is due to:", options: ["Ester of benzoic acid & ecgonine", "Tropane ring with methyl ester", "Both A and B", "Amide linkage"], correct: 2 },
+        { text: "Cocaine is misused as a narcotic. Its street name includes:", options: ["Crack or snow", "Speed", "Weed", "LSD"], correct: 0 },
+        { text: "The design of synthetic local anaesthetics like procaine was based on:", options: ["Cocaine's functional groups", "Atropine structure", "Morphine skeleton", "Quinoline ring"], correct: 0 },
+        { text: "Pilocarpine is classified as:", options: ["Imidazole alkaloid", "Tropane alkaloid", "Indole alkaloid", "Pyridine alkaloid"], correct: 0 },
+        { text: "Pilocarpine has cholinergic effect but does NOT inhibit:", options: ["Acetylcholinesterase", "Muscarinic receptors", "Nicotinic receptors", "Carbonic anhydrase"], correct: 0 },
+        { text: "Pilocarpine is used topically for:", options: ["Glaucoma (miotic)", "Mydriasis", "Bronchodilation", "CNS stimulation"], correct: 0 },
+        { text: "Helch's test for pilocarpine involves H2O2 + potassium dichromate + benzene giving:", options: ["Violet color in benzene layer", "Red color", "Green precipitate", "Yellow fluorescence"], correct: 0 },
+        { text: "Atropine causes mydriasis by:", options: ["Blocking muscarinic receptors (anticholinergic)", "Stimulating alpha receptors", "Inhibiting acetylcholine release", "Direct muscle relaxation"], correct: 0 },
+        { text: "Hyoscine + morphine combination is used as:", options: ["Premedication before operation (sedative)", "Antimalarial", "Antihypertensive", "Antidepressant"], correct: 0 },
+        { text: "Stramonium (Datura) is rich in hyoscine and is smoked to induce:", options: ["Amnesia with euphoria", "Hallucination only", "Nausea", "Analgesia"], correct: 0 },
+        { text: "Which of the following is a quaternized hyoscyamine derivative used for GIT spasms with less CNS effect?", options: ["Homatropine methobromide", "Atropine methonitrate", "Scopolamine butylbromide", "Cocaine"], correct: 0 },
+        { text: "Powdered Stramonium used as cigarettes is an old remedy for:", options: ["Asthma (antispasmodic on bronchi)", "Migraine", "Insomnia", "Cough"], correct: 0 },
+        { text: "Cocaine can be detected by numbness on the tongue and also by:", options: ["Platinic chloride → yellow needles", "Vitali-Morin", "Murexide", "Van Urk"], correct: 0 },
+        { text: "Which tropane alkaloid is a CNS depressant and used to induce semi-consciousness with amnesia?", options: ["Scopolamine (hyoscine)", "Atropine", "Homatropine", "Cocaine"], correct: 0 },
+        { text: "Pilocarpine is an antagonist of which drug's mydriatic effect?", options: ["Atropine", "Physostigmine", "Curare", "Ephedrine"], correct: 0 }
+    ];
+
+    if (questions.length !== 30) console.warn('question count', questions.length);
+    const totalQ = 30;
+    let userSelections = new Array(totalQ).fill(null);
+    let feedbackCache = new Array(totalQ).fill(null);
+    const container = document.getElementById('quizContainer');
+
+    function renderQuiz() {
+        let html = '';
+        questions.forEach((q, idx) => {
+            html += `
+                <div class="question-item" data-qidx="${idx}">
+                    <div class="question-text">
+                        <span class="q-num">${idx+1}</span>
+                        <span>${q.text}</span>
+                    </div>
+                    <div class="options" id="options-${idx}">
+                        ${q.options.map((opt, optIdx) => `
+                            <div class="option" data-q="${idx}" data-opt="${optIdx}">
+                                <input type="radio" name="q${idx}" id="q${idx}_opt${optIdx}" value="${optIdx}" ${userSelections[idx] === optIdx ? 'checked' : ''}>
+                                <label for="q${idx}_opt${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div>
+                        <button class="check-btn" data-check="${idx}">🍊 CHECK 🍊</button>
+                    </div>
+                    <div id="feedback-${idx}" class="feedback" style="margin-top: 10px;"></div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+
+        for (let i = 0; i < totalQ; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const val = parseInt(e.target.value);
+                    userSelections[i] = val;
+                });
+            });
+            const checkBtn = document.querySelector(`button[data-check="${i}"]`);
+            if (checkBtn) {
+                checkBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    checkSingleAnswer(i);
+                });
+            }
+            if (feedbackCache[i]) {
+                const fbDiv = document.getElementById(`feedback-${i}`);
+                if (fbDiv) fbDiv.innerHTML = feedbackCache[i];
+            }
+        }
+    }
+
+    function checkSingleAnswer(idx) {
+        const q = questions[idx];
+        const selected = userSelections[idx];
+        const feedbackDiv = document.getElementById(`feedback-${idx}`);
+        if (selected === undefined || selected === null) {
+            feedbackDiv.innerHTML = '🧡 Please select an answer first! 🧡';
+            feedbackDiv.className = 'feedback wrong';
+            feedbackCache[idx] = feedbackDiv.innerHTML;
+            return;
+        }
+        const isCorrect = (selected === q.correct);
+        const correctLetter = String.fromCharCode(65 + q.correct);
+        const correctAnswerText = q.options[q.correct];
+        if (isCorrect) {
+            feedbackDiv.innerHTML = `✓🍊 Perfect! Correct. 🍊✓`;
+            feedbackDiv.className = 'feedback correct';
+        } else {
+            feedbackDiv.innerHTML = `✗ Oops! Wrong. Correct: ${correctLetter}. ${correctAnswerText} ✗`;
+            feedbackDiv.className = 'feedback wrong';
+        }
+        feedbackCache[idx] = feedbackDiv.innerHTML;
+    }
+
+    function computeScore() {
+        let score = 0;
+        for (let i = 0; i < totalQ; i++) {
+            if (userSelections[i] !== null && userSelections[i] === questions[i].correct) {
+                score++;
+            }
+        }
+        return score;
+    }
+
+    function displayGlobalScore() {
+        const correctCount = computeScore();
+        const percent = Math.round((correctCount / totalQ) * 100);
+        const scoreDiv = document.getElementById('scoreDisplay');
+        let unanswered = userSelections.filter(s => s === null).length;
+        scoreDiv.innerHTML = `🍊 SCORE: ${correctCount} / ${totalQ}  (${percent}%) 🍊<br>🧡 ${unanswered} question(s) unchecked — press CHECK for each 🧡`;
+        scoreDiv.style.transform = "scale(1.01)";
+        setTimeout(() => { scoreDiv.style.transform = ""; }, 300);
+        if (unanswered === 0 && correctCount === totalQ) {
+            scoreDiv.innerHTML += `<span style="display:block; font-size:0.9rem;">🌟 PERFECT TROPANE MASTERY! 🌟</span>`;
+        }
+    }
+
+    renderQuiz();
+
+    const scoreBtn = document.getElementById('globalScoreBtn');
+    if (scoreBtn) {
+        scoreBtn.addEventListener('click', () => {
+            displayGlobalScore();
+        });
+    }
+</script>
+</body>
+</html>
